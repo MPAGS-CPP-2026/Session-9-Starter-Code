@@ -9,6 +9,15 @@
  * \brief Contains the declaration of the function for processing the command-line arguments
  */
 
+struct ProgramSettings {
+    bool helpRequested{false};
+    bool versionRequested{false};
+    std::string inputFile;
+    std::string outputFile;
+    std::string cipherKey;
+    bool encrypt{true};
+};
+
 /**
  * \brief Processes the command-line arguments and modifies accordingly the program settings
  *
@@ -22,8 +31,6 @@
  * \return true if the arguments could be successfully parsed, false otherwise
  */
 bool processCommandLine(const std::vector<std::string>& cmdLineArgs,
-                        bool& helpRequested, bool& versionRequested,
-                        std::string& inputFile, std::string& outputFile,
-                        std::string& cipherKey, bool& encrypt);
+                        ProgramSettings& settings);
 
 #endif    // MPAGSCIPHER_PROCESSCOMMANDLINE_HPP
