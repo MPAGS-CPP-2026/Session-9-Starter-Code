@@ -6,15 +6,25 @@
 
 /**
  * \file ProcessCommandLine.hpp
- * \brief Contains the declaration of the function for processing the command-line arguments
+ * \brief Contains the declarations of the function for processing the command-line arguments and the data structure used to hold the resulting settings
  */
 
+/**
+ * \struct ProgramSettings
+ * \brief Holds the settings of the program that can be modified by command-line arguments
+ */
 struct ProgramSettings {
+    /// Indicates the presence of the help flag in the arguments
     bool helpRequested{false};
+    /// Indicates the presence of the version flag in the arguments
     bool versionRequested{false};
+    /// Name of the input file
     std::string inputFile;
+    /// Name of the output file
     std::string outputFile;
+    /// Key to be used in encrypting/decrypting routine
     std::string cipherKey;
+    /// Flag indicating whether the cipher should encrypt (true) or decrypt (false)
     bool encrypt{true};
 };
 
@@ -22,12 +32,7 @@ struct ProgramSettings {
  * \brief Processes the command-line arguments and modifies accordingly the program settings
  *
  * \param cmdLineArgs The command-line arguments to be processed
- * \param helpRequested Indicates the presence of the help flag in the arguments
- * \param versionRequested Indicates the presence of the version flag in the arguments
- * \param inputFile Name of the input file
- * \param outputFile Name of the output file
- * \param cipherKey Key to be used in encrypting/decrypting routine
- * \param encrypt Flag indicating the mode in which the cipher should run (encrypt = true, decrypt = false)
+ * \param settings The program settings to be set according to the result of the processing
  * \return true if the arguments could be successfully parsed, false otherwise
  */
 bool processCommandLine(const std::vector<std::string>& cmdLineArgs,
