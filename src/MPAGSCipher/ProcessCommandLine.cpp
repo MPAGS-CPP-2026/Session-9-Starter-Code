@@ -4,6 +4,11 @@
 #include <string>
 #include <vector>
 
+/**
+ * \file ProcessCommandLine.cpp
+ * \brief Contains the implementation of the function for processing the command-line arguments
+ */
+
 bool processCommandLine(const std::vector<std::string>& cmdLineArgs,
                         ProgramSettings& settings)
 {

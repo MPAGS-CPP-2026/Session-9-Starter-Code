@@ -3,6 +3,11 @@
 #include <string>
 #include <vector>
 
+/**
+ * \file RunCaesarCipher.cpp
+ * \brief Contains the implementation of the RunCaesarCipher function
+ */
+
 std::string runCaesarCipher(const std::string& inputText, const std::size_t key,
                             const bool encrypt)
 {

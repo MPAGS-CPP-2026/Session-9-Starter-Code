@@ -3,6 +3,11 @@
 #include <cctype>
 #include <string>
 
+/**
+ * \file TransformChar.cpp
+ * \brief Contains the implementation of the function for pre-processing the input text
+ */
+
 std::string transformChar(const char inputChar)
 {
     /* take the input character and transform it according to the following:
