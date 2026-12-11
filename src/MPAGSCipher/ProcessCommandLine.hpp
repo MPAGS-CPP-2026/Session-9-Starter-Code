@@ -1,6 +1,8 @@
 #ifndef MPAGSCIPHER_PROCESSCOMMANDLINE_HPP
 #define MPAGSCIPHER_PROCESSCOMMANDLINE_HPP
 
+#include "CipherMode.hpp"
+
 #include <string>
 #include <vector>
 
@@ -24,8 +26,8 @@ struct ProgramSettings {
     std::string outputFile;
     /// Key to be used in encrypting/decrypting routine
     std::string cipherKey;
-    /// Flag indicating whether the cipher should encrypt (true) or decrypt (false)
-    bool encrypt{true};
+    /// Rank indicating whether to use encryption or decryption
+    CipherMode cipherMode;
 };
 
 /**

@@ -1,6 +1,8 @@
 #ifndef MPAGSCIPHER_CAESARCIPHER_HPP
 #define MPAGSCIPHER_CAESARCIPHER_HPP
 
+#include "CipherMode.hpp"
+
 #include <cctype>
 #include <vector>
 #include <string>
@@ -22,7 +24,7 @@ class CaesarCipher {
     public:
         explicit CaesarCipher(const std::size_t& key);
         explicit CaesarCipher(const std::string& key);
-        std::string applyCipher(const std::string& inputText, const bool encrypt);
+        std::string applyCipher(const std::string& inputText, const CipherMode cipherMode);
 
     private:
         std::size_t key_;                                                       ///< Key used for cipher en/decryption

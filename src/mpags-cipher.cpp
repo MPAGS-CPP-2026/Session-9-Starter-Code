@@ -2,6 +2,7 @@
 #include "RunCaesarCipher.hpp"
 #include "TransformChar.hpp"
 #include "CaesarCipher.hpp"
+#include "CipherMode.hpp"
 
 #include <cctype>
 #include <fstream>
@@ -89,7 +90,7 @@ int main(int argc, char* argv[])
 
     // Run the Caesar cipher (using the specified key and encrypt/decrypt flag) on the input text
     std::string outputText{""};
-    outputText = cipher.applyCipher(inputText, settings.encrypt);
+    outputText = cipher.applyCipher(inputText, settings.cipherMode);
 
     // Output the encrypted/decrypted text to stdout/file
     if (!settings.outputFile.empty()) {
