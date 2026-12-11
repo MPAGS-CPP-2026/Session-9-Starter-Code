@@ -33,7 +33,8 @@ CaesarCipher::CaesarCipher(const std::size_t& key) : key_{key}
 {    
 }
 
-CaesarCipher::CaesarCipher(const std::string& key) {
+CaesarCipher::CaesarCipher(const std::string& key) : key_{0}
+{
 
     // We have the key as a string, but the Caesar cipher needs an unsigned long, so we first need to convert it
     // We default to having a key of 0, i.e. no encryption, if no key was provided on the command line
@@ -62,9 +63,7 @@ CaesarCipher::CaesarCipher(const std::string& key) {
                 defaultKey_ = true;
             }
         }
-        if (defaultKey_) {
-            key_ = 0;
-        } else {
+        if (!defaultKey_) {
             key_ = std::stoul(key);
         }
     }
