@@ -1,6 +1,7 @@
 #include "ProcessCommandLine.hpp"
 #include "RunCaesarCipher.hpp"
 #include "TransformChar.hpp"
+#include "CaesarCipher.hpp"
 
 #include <cctype>
 #include <fstream>
@@ -109,6 +110,8 @@ int main(int argc, char* argv[])
         }
         caesarKey = std::stoul(settings.cipherKey);
     }
+
+    CaesarCipher cipher(caesarKey);
 
     // Run the Caesar cipher (using the specified key and encrypt/decrypt flag) on the input text
     std::string outputText{
